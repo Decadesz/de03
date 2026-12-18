@@ -6,7 +6,7 @@ from wsgiref.simple_server import make_server
 
 MYSQL = bool(os.getenv("DB_HOST"))
 ENGINE = "MySQL" if MYSQL else "SQLite"
-TITLE = "Nguyễn Trí Nhân · DH52301362-Xin Chào"
+TITLE = "Nguyễn Trí Nhân · DH52301362-Xin Chào Ca2"
 
 
 def connect():

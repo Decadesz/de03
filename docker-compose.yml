@@ -10,7 +10,11 @@ services:
     volumes:
       - userdata:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u student de03 -e 'SELECT 1'"]
+      test:
+        [
+          "CMD-SHELL",
+          "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u student de03 -e 'SELECT 1'",
+        ]
       interval: 5s
       timeout: 5s
       retries: 30
@@ -26,7 +30,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:8044:8000"
+      - "127.0.0.1:8045:8000"
     restart: on-failure
 volumes:
   userdata:
