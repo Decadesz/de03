@@ -37,7 +37,7 @@ def home(environ, start_response):
         c.execute("SELECT id, name FROM `user` ORDER BY id")
         users = c.fetchall()
     rows = "".join(f"<tr><td>{uid}</td><td>{escape(name)}</td></tr>" for uid, name in users)
-    heading = "Danh sách người dùng"
+    heading = f"Danh sách người dùng ({len(users)})"
     page = f"""<!doctype html><html lang="vi"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Đề 04 · Người dùng</title>
